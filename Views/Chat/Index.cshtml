@@ -1,0 +1,36 @@
+@{
+    ViewData["Title"] = "Chat IA - Conciertos";
+}
+
+<h1 class="mb-4">Pregunta sobre los Conciertos</h1>
+
+<p class="text-muted mb-4">
+    Haz cualquier pregunta sobre los conciertos, artistas o categorías.
+    Ejemplo: <em>"¿Qué artista actúa en el concierto de Rock?"</em>
+</p>
+
+<form method="post" class="mb-4">
+    <div class="input-group">
+        <input type="text" name="pregunta" class="form-control form-control-lg"
+               placeholder="Escribe tu pregunta aquí..."
+               value="@ViewBag.Pregunta" required />
+        <button type="submit" class="btn btn-primary btn-lg">Preguntar</button>
+    </div>
+</form>
+
+@if (!string.IsNullOrEmpty(ViewBag.Error))
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+@if (!string.IsNullOrEmpty(ViewBag.Respuesta))
+{
+    <div class="card mt-4">
+        <div class="card-header">
+            <strong>Pregunta:</strong> @ViewBag.Pregunta
+        </div>
+        <div class="card-body">
+            <p class="card-text fs-5">@ViewBag.Respuesta</p>
+        </div>
+    </div>
+}

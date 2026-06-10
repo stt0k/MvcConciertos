@@ -1,0 +1,21 @@
+@model List<EventoViewModel>
+
+<h1 class="mb-4">Eventos de @ViewBag.CategoriaNombre</h1>
+
+<a asp-action="Categorias" class="btn btn-secondary mb-3">← Volver a Categorías</a>
+
+<div class="row">
+    @foreach (var evento in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <img src="@evento.ImagenUrl" class="card-img-top" alt="@evento.Nombre" style="height: 200px; object-fit: cover;">
+                <div class="card-body">
+                    <h5 class="card-title">@evento.Nombre</h5>
+                    <p class="card-text"><strong>Artista:</strong> @evento.Artista</p>
+                    <p class="card-text"><strong>Categoría:</strong> @evento.Categoria</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>

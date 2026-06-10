@@ -1,0 +1,18 @@
+@model List<CategoriaViewModel>
+
+<h1 class="mb-4">Categorías de Eventos</h1>
+
+<div class="row">
+    @foreach (var categoria in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card text-center h-100">
+                <div class="card-body d-flex align-items-center justify-content-center">
+                    <a asp-action="PorCategoria" asp-route-id="@categoria.IdCategoria" class="text-decoration-none">
+                        <h3 class="card-title">@categoria.Nombre</h3>
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
