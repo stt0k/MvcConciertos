@@ -10,6 +10,12 @@ builder.Services.AddHttpClient<ApiService>(client =>
     client.DefaultRequestHeaders.Add("Accept", "application/json");
 });
 
+builder.Services.AddHttpClient("ChatApi", client =>
+{
+    client.BaseAddress = new Uri(builder.Configuration["ApiGateway:ChatBaseUrl"]!);
+    client.DefaultRequestHeaders.Add("Accept", "application/json");
+});
+
 var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())

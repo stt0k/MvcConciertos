@@ -6,10 +6,12 @@ namespace MvcConciertos.Services;
 public class ApiService
 {
     private readonly HttpClient _httpClient;
+    private readonly IHttpClientFactory _httpClientFactory;
 
-    public ApiService(HttpClient httpClient)
+    public ApiService(HttpClient httpClient, IHttpClientFactory httpClientFactory)
     {
         _httpClient = httpClient;
+        _httpClientFactory = httpClientFactory;
     }
 
     public async Task<List<EventoViewModel>> GetEventosAsync()
@@ -29,7 +31,8 @@ public class ApiService
 
     public async Task<string> PreguntarAsync(string pregunta)
     {
-        var response = await _httpClient.PostAsJsonAsync("api/chat", new { pregunta });
+        var chatClient = _httpClientFactory.CreateClient("ChatApi");
+        var response = await chatClient.PostAsJsonAsync("api/chat", new { pregunta });
         if (!response.IsSuccessStatusCode)
             return "Error al contactar con la IA";
         var result = await response.Content.ReadFromJsonAsync<ChatResponse>();
